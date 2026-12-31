@@ -5,6 +5,12 @@ class Ytty < Formula
   sha256 "dfddea78ca8b5c4f00eda36a8f5474e0904429e64ade21b07c21720c20527bf8"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/landonpoch/homebrew-tap/releases/download/ytty-0.1.0"
+    sha256 cellar: :any, arm64_tahoe:  "6b69487156c3ae0e269078dcfdffdeca22b4549ea37695f14fbc57db1c222aec"
+    sha256 cellar: :any, x86_64_linux: "bb2c3d28ab612afedb28e20740be1866c280f494eb53f39293a84e11af581aea"
+  end
+
   depends_on "pkgconf" => :build
   depends_on "rust" => :build
   # The built-in player decodes and plays with FFmpeg's libraries.
