@@ -11,7 +11,15 @@ class Ytty < Formula
   depends_on "ffmpeg"
   depends_on "yt-dlp"
 
+  # FFmpeg's Rust bindings are generated with libclang, which macOS has built in.
+  uses_from_macos "llvm" => :build
+
+  on_linux do
+    depends_on "alsa-lib"
+  end
+
   def install
+    ENV["LIBCLANG_PATH"] = formula_opt_lib("llvm").to_s if OS.linux?
     system "cargo", "install", *std_cargo_args
   end
 
