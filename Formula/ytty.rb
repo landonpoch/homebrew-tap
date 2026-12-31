@@ -16,6 +16,8 @@ class Ytty < Formula
 
   on_linux do
     depends_on "alsa-lib"
+    # tplay fetches over the system's TLS, which is OpenSSL on Linux.
+    depends_on "openssl@4"
   end
 
   def install
